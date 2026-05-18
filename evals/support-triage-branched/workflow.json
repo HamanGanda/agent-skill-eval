@@ -1,0 +1,46 @@
+{
+  "id": "support-triage-branched",
+  "agent_invoke": "task",
+  "description": "Triage support message, then run billing OR general sub-agent based on route",
+  "steps": [
+    {
+      "id": "triage",
+      "type": "agent",
+      "agent": "support-orchestrator",
+      "input_from": "case.input",
+      "route": {
+        "allowed": ["billing-subagent", "general-subagent"],
+        "aliases": {
+          "billing": "billing-subagent"
+        }
+      }
+    },
+    {
+      "id": "billing",
+      "type": "agent",
+      "agent": "billing-subagent",
+      "input_from": "step.triage.payload",
+      "when": {
+        "route_from": "triage",
+        "equals": "billing-subagent"
+      },
+      "handoff": {
+        "required_keys": ["issue_type", "customer_id"]
+      }
+    },
+    {
+      "id": "general",
+      "type": "agent",
+      "agent": "general-subagent",
+      "input_from": "step.triage.payload",
+      "when": {
+        "route_from": "triage",
+        "equals": "general-subagent"
+      },
+      "handoff": {
+        "required_keys": ["issue_type", "customer_id"]
+      }
+    }
+  ],
+  "final_output_from": "last_executed"
+}

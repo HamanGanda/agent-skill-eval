@@ -1,7 +1,7 @@
 # Workflow & skill chain (spec)
 
-**Status:** Phase 1–3 implemented. Phase 4 `llm_rubric` implemented; conditional
-branching not yet implemented.
+**Status:** Phase 1–4 implemented (`llm_rubric`, conditional branches). Parallel
+steps remain future work — see [conditional-branches.md](conditional-branches.md).
 
 Extends single-skill evals to **ordered steps** (skills or sub-agents) with
 per-step outputs, routing checks, and handoff validation.
@@ -94,6 +94,7 @@ Defines **how to run** the case. Scoring stays in `metrics.json`.
 | `agent` | if type=agent | Sub-agent id (project-defined; see agents registry below) |
 | `input_from` | yes | Where this step's input comes from (see Input binding) |
 | `optional` | no | If true, skip when prior step yields empty (default false) |
+| `when` | no | Conditional run — see [conditional-branches.md](conditional-branches.md) |
 
 ### Input binding (`input_from`)
 
@@ -287,7 +288,9 @@ For each case in `dataset.json`:
 
 **Rules**
 
-- Do not skip steps unless `optional: true` and skip condition met.
+- Skip when `when` condition is false (record `skipped: true`) or when
+  `optional: true` and prior output is empty.
+- Do **not** run skipped branch agent steps after triage (Phase 4).
 - Record **actual** routing and payloads even on failure (for debugging).
 - Do not substitute Python; execute skills/agents per SKILL.md / agent defs.
 
@@ -418,11 +421,12 @@ final reply tone (optional), `exact` or `contains` on required disclaimer text.
 | **1** | `skill_chain` + `workflow.json` + `step_exact` + `cases[].workflow[]` — **done** |
 | **2** | Example bundle `evals/greeting-pipeline/` — **done** |
 | **3** | Agent steps, `route_match`, `handoff_schema`, `cases[].routing[]` — **done** |
-| **4** | `llm_rubric` (batched readonly judge; see [llm-rubric-judge.md](llm-rubric-judge.md)) — **done**; conditional branches — pending |
+| **4** | `llm_rubric` — **done**; conditional branches (`when`, `last_executed`) — **done**; parallel steps — pending |
 
-Example bundles: `evals/support-triage/`, `evals/support-triage-general/`.
+Example bundles: `evals/support-triage/`, `evals/support-triage-general/`,
+`evals/support-triage-branched/`.
 
 ## Phase 3 decisions
 
 Documented in [agent-workflow.md](agent-workflow.md): registry path, JSON payloads,
-Task invocation, linear workflows (separate bundles per route until Phase 4).
+Task invocation. Phase 4 branching: [conditional-branches.md](conditional-branches.md).

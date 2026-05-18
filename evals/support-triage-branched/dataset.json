@@ -1,0 +1,62 @@
+[
+  {
+    "id": "billing-0",
+    "input": "I was double-charged on my card",
+    "expected_routes": { "triage": "billing-subagent" },
+    "expected_handoffs": {
+      "billing": { "issue_type": "duplicate_charge", "customer_id": "present" }
+    },
+    "expected_output": "For billing questions, contact support@example.com.",
+    "notes": "Full reply golden: We are sorry about the duplicate charge on your account c-001. Our billing team will review the duplicate charge and follow up within one business day."
+  },
+  {
+    "id": "billing-1",
+    "input": "Please refund my last payment",
+    "expected_routes": { "triage": "billing-subagent" },
+    "expected_handoffs": {
+      "billing": { "issue_type": "refund_request", "customer_id": "present" }
+    },
+    "expected_output": "For billing questions, contact support@example.com.",
+    "notes": "Full reply golden: We can help with your refund request for account c-001. Our billing team will review the refund request and follow up within one business day."
+  },
+  {
+    "id": "billing-2",
+    "input": "Where is my invoice for March?",
+    "expected_routes": { "triage": "billing-subagent" },
+    "expected_handoffs": {
+      "billing": { "issue_type": "invoice_question", "customer_id": "present" }
+    },
+    "expected_output": "For billing questions, contact support@example.com.",
+    "notes": "Full reply golden: We can help with your invoice question for account c-001. We will locate your March invoice and email a copy shortly."
+  },
+  {
+    "id": "billing-3",
+    "input": "I have a billing question about my subscription",
+    "expected_routes": { "triage": "billing-subagent" },
+    "expected_handoffs": {
+      "billing": { "issue_type": "billing_other", "customer_id": "present" }
+    },
+    "expected_output": "For billing questions, contact support@example.com.",
+    "notes": "Full reply golden: We can help with your billing question for account c-001. Our billing team will review your subscription and follow up within one business day."
+  },
+  {
+    "id": "general-0",
+    "input": "What are your office hours?",
+    "expected_routes": { "triage": "general-subagent" },
+    "expected_handoffs": {
+      "general": { "issue_type": "general_inquiry", "customer_id": "present" }
+    },
+    "expected_output": "For other questions, contact hello@example.com.",
+    "notes": "Reference reply: Our office hours are Monday through Friday, 9am to 5pm Eastern. We are happy to help with general questions for account c-001."
+  },
+  {
+    "id": "general-1",
+    "input": "Do you offer weekend support?",
+    "expected_routes": { "triage": "general-subagent" },
+    "expected_handoffs": {
+      "general": { "issue_type": "general_inquiry", "customer_id": "present" }
+    },
+    "expected_output": "For other questions, contact hello@example.com.",
+    "notes": "Reference reply: Weekend support is not available; our team responds on business days for account c-001."
+  }
+]

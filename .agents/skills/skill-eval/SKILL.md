@@ -23,6 +23,7 @@ eval platform required.
 | Metric types | [references/metric-types.md](references/metric-types.md) |
 | Agent workflows (Phase 3) | [references/agent-workflow.md](references/agent-workflow.md) |
 | LLM rubric judge (Phase 4) | [references/llm-rubric-judge.md](references/llm-rubric-judge.md) |
+| Conditional branches (Phase 4) | [references/conditional-branches.md](references/conditional-branches.md) |
 | Skill & agent chains | [references/workflow-chain.md](references/workflow-chain.md) |
 
 ## Bundle types
@@ -55,11 +56,14 @@ Example: `evals/greeting-pipeline/`. Steps are `type: "skill"` only.
 Same layout as skill chains. Steps may be `type: "agent"`. Agent definitions live
 in `.agents/agents/<agent-id>.md`.
 
-Examples: `evals/support-triage/`, `evals/support-triage-general/`. See
-[agent-workflow.md](references/agent-workflow.md).
+Examples: `evals/support-triage/`, `evals/support-triage-general/`,
+`evals/support-triage-branched/` (conditional branches). See
+[agent-workflow.md](references/agent-workflow.md) and
+[conditional-branches.md](references/conditional-branches.md).
 
-**Linear workflows only** — use separate bundles per route (billing vs general)
-until Phase 4 conditional branching.
+**Branched workflows** — steps may include `when` to skip by route; use
+`final_output_from: "last_executed"` when tail steps are mutually exclusive.
+Legacy linear bundles (one route per folder) remain valid.
 
 ## Artifacts
 
@@ -94,6 +98,9 @@ When `workflow.json` exists or a metric has `"type": "skill_chain"` / `"workflow
 
 1. Load steps from `workflow.json` (or inline `steps` on the metric).
 2. For each step in order:
+   - If `when` is set, evaluate against `route_from` step’s normalized `routed_to`;
+     if false, record `skipped: true` and **do not** run this step. See
+     [conditional-branches.md](references/conditional-branches.md).
    - Resolve `input_from` (see [workflow-chain.md](references/workflow-chain.md)).
    - **`type: "skill"`:** read `.agents/skills/<skill>/SKILL.md`, run on input →
      `actual_output`. Store `{ id, type, skill, input, actual_output }`.
@@ -104,21 +111,23 @@ When `workflow.json` exists or a metric has `"type": "skill_chain"` / `"workflow
      `actual_output`, routing fields.
    - Copy goldens: `expected_steps.<id>`, `expected_routes.<id>`, route from
      workflow `step.route`.
-3. Set case `actual_output` from `final_output_from`.
+3. Set case `actual_output` from `final_output_from` (`step.<id>.output`,
+   `last_executed`, or first executed entry in a list).
 4. Build `routing[]` summary for each agent step with `routed_to`.
 
-Do not skip steps unless `optional: true` and skip condition is met.
+Also skip when `optional: true` and prior step output is empty. Do **not** run
+agent steps whose `when` condition failed (skipped branch).
 
 ## Scoring
 
 | Type | Pass condition |
 |------|----------------|
 | `exact` | `actual_output == expected_output` |
-| `step_exact` | `workflow` step `<step>.actual_output == expected_steps.<step>` |
+| `step_exact` | `workflow` step `<step>.actual_output == expected_steps.<step>` (pass if step skipped) |
 | `contains` | `expected_output in actual_output` |
 | `regex` | full match of `actual_output` to metric `pattern` |
 | `route_match` | `routed_to` matches `expected_routes.<step>` or `step.route` (see [metric-types.md](references/metric-types.md)) |
-| `handoff_schema` | payload has `required_keys`; values match `expected_handoffs.<step>` |
+| `handoff_schema` | payload has `required_keys`; values match `expected_handoffs.<step>` (pass if step skipped) |
 | `skill_chain` / `workflow_chain` | runner only — no pass/fail |
 | `llm_rubric` | judge `score` ≥ metric `threshold` (batched readonly Task; see [llm-rubric-judge.md](references/llm-rubric-judge.md)) |
 
@@ -206,4 +215,8 @@ Agent workflow: orchestrator → billing; `route_match` + `handoff_schema` + `ex
 
 > Run skill-eval for support-triage-general
 
-Agent workflow: orchestrator → general sub-agent.
+Agent workflow: orchestrator → general sub-agent (linear).
+
+> Run skill-eval for support-triage-branched
+
+Agent workflow: triage → billing **or** general via `when`; one bundle, six cases.

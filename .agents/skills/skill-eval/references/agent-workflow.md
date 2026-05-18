@@ -12,9 +12,9 @@ See also [workflow-chain.md](workflow-chain.md), [metric-types.md](metric-types.
 | Agent registry | `.agents/agents/<agent-id>.md` — one file per agent id |
 | Payload format | JSON object on orchestrator steps as `payload_out`; downstream `input_from: step.<id>.payload` passes stringified JSON or the object |
 | Invocation | **Task tool** — one sub-agent per `type: "agent"` step (**required by default**) |
-| Branching | **Linear workflows only** — no conditional step skip by route; use separate bundles or accept that later steps run after a routing failure |
+| Branching | **Conditional** — `when.route_from` skips branch steps; see [conditional-branches.md](conditional-branches.md). Linear single-route bundles still supported. |
 
-Conditional routes (`allowed` without `expected`) and parallel agents remain Phase 4.
+Parallel agent steps remain future work.
 
 ## Invoke agent step (required — default)
 
@@ -168,15 +168,14 @@ steps. Optional alias `workflow_chain` in metrics (same behavior).
 
 | Bundle | Workflow | Cases |
 |--------|----------|-------|
-| `evals/support-triage/` | triage → billing | Billing messages (4) |
-| `evals/support-triage-general/` | triage → general | General inquiries (2) |
+| `evals/support-triage/` | triage → billing (linear) | Billing (4) |
+| `evals/support-triage-general/` | triage → general (linear) | General (2) |
+| `evals/support-triage-branched/` | triage → billing **or** general (`when`) | Both (6) |
 
 Run:
 
 ```text
 Run skill-eval for support-triage
 Run skill-eval for support-triage-general
+Run skill-eval for support-triage-branched
 ```
-
-Phase 3 uses **linear** workflows — no single bundle branches to billing vs general
-(Phase 4).
