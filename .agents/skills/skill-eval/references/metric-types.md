@@ -128,9 +128,21 @@ cases** into **one judge call per metric** (chunk if too large). Include dataset
 
 **Pass:** `actual_output` parses as JSON and matches `schema` on the metric.
 
+## Skipped steps (conditional branches)
+
+When a workflow step has `skipped: true` in `cases[].workflow[]`:
+
+| Metric | Behavior |
+|--------|----------|
+| `step_exact` | **Pass** (unless metric sets `fail_if_skipped: true`) |
+| `handoff_schema` | **Pass** |
+| `llm_rubric` with `step` | **Pass** if that step was skipped |
+| `route_match` | Unaffected (targets orchestrator step) |
+
+See [conditional-branches.md](conditional-branches.md).
+
 ## Future types
 
-Conditional branches, parallel steps — see [workflow-chain.md](workflow-chain.md)
-(Phase 4).
+Parallel workflow steps — see [workflow-chain.md](workflow-chain.md).
 
 Keep scoring deterministic unless the user explicitly wants LLM judging.

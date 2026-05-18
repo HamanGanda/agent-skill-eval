@@ -19,8 +19,9 @@ scoring; an agent runs **skill-eval** to execute tests and write JSON results.
 evals/                    # Eval bundles (datasets, metrics, results)
   greeting-formatter/     # Single-skill eval
   greeting-pipeline/      # Skill-chain eval (normalize → greet)
-  support-triage/         # Agent workflow (orchestrator → billing)
-  support-triage-general/ # Agent workflow (orchestrator → general)
+  support-triage/         # Agent workflow (orchestrator → billing, linear)
+  support-triage-general/ # Agent workflow (orchestrator → general, linear)
+  support-triage-branched/ # Agent workflow (billing OR general via when)
 
 skills-lock.json          # Skill lockfile (if using skill sync)
 ```
@@ -39,6 +40,10 @@ Run skill-eval for greeting-pipeline
 
 ```text
 Run skill-eval for support-triage
+```
+
+```text
+Run skill-eval for support-triage-branched
 ```
 
 The agent will:
@@ -96,7 +101,15 @@ evals/greeting-pipeline/
 
 Same files as a skill chain, but steps may be `type: "agent"` (definitions under
 `.agents/agents/`). Dataset may include `expected_routes` and `expected_handoffs`.
-Use **separate bundles per route** (e.g. billing vs general) until Phase 4 branching.
+
+**Conditional branches (Phase 4):** steps may include `when` to run only when a
+prior agent step routed to a given sub-agent. Use `final_output_from:
+"last_executed"` when tail steps are mutually exclusive. Example:
+`evals/support-triage-branched/`. See
+`.agents/skills/skill-eval/references/conditional-branches.md`.
+
+Linear single-route bundles (e.g. `support-triage` vs `support-triage-general`)
+remain valid for narrower checks.
 
 Agent steps run via **Task sub-agents by default** (`agent_invoke: "task"` in
 `workflow.json`). See `.agents/skills/skill-eval/references/agent-workflow.md`.
@@ -172,8 +185,9 @@ actual output, and pass/fail. Schema:
 | **greeting-formatter** | `Hello, {Name}!` with title-casing; empty → `Hello, Friend!` |
 | **name-normalizer** | Strip/clean raw name text before greeting |
 | **greeting-pipeline** (eval) | Chains normalizer → formatter |
-| **support-triage** (eval) | Agent orchestrator → billing sub-agent |
-| **support-triage-general** (eval) | Agent orchestrator → general sub-agent |
+| **support-triage** (eval) | Agent orchestrator → billing sub-agent (linear) |
+| **support-triage-general** (eval) | Agent orchestrator → general sub-agent (linear) |
+| **support-triage-branched** (eval) | Triage → billing or general via `when` (6 cases) |
 
 ## Adding a new eval
 
@@ -189,6 +203,7 @@ Full instructions: `.agents/skills/skill-eval/SKILL.md`.
 
 - **Phase 1–2** — skill chains, `workflow.json`, `step_exact` (implemented)
 - **Phase 3** — agent steps, `route_match`, `handoff_schema` (implemented)
-- **Phase 4** — `llm_rubric` (implemented); conditional branches (not yet)
+- **Phase 4** — `llm_rubric`, conditional branches (`when`, `last_executed`) (implemented); parallel steps (not yet)
 
-Details: `.agents/skills/skill-eval/references/workflow-chain.md`.
+Details: `.agents/skills/skill-eval/references/workflow-chain.md`,
+`.agents/skills/skill-eval/references/conditional-branches.md`.

@@ -1,0 +1,371 @@
+{
+  "bundle": "support-triage-branched",
+  "workflow_id": "support-triage-branched",
+  "workflow": "evals/support-triage-branched/workflow.json",
+  "skill": "support-triage-branched",
+  "run_id": "2026-05-18T235115Z",
+  "run_at": "2026-05-18T23:51:15Z",
+  "dataset": "evals/support-triage-branched/dataset.json",
+  "metrics": "evals/support-triage-branched/metrics.json",
+  "target_skill": "evals/support-triage-branched/workflow.json",
+  "agent_invoke": "task",
+  "final_output_from": "last_executed",
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  },
+  "task_invocations": 12,
+  "branch_skips": 6,
+  "cases": [
+    {
+      "id": "billing-0",
+      "input": "I was double-charged on my card",
+      "expected_output": "For billing questions, contact support@example.com.",
+      "notes": "Full reply golden: We are sorry about the duplicate charge on your account c-001. Our billing team will review the duplicate charge and follow up within one business day.",
+      "actual_output": "We're sorry you were charged twice on your account (customer c-001). We've noted the duplicate charge and will review the transaction so any extra amount can be corrected or refunded as soon as possible.\n\nFor billing questions, contact support@example.com.",
+      "workflow": [
+        {
+          "id": "triage",
+          "type": "agent",
+          "agent": "support-orchestrator",
+          "input": "I was double-charged on my card",
+          "actual_output": "{\"routed_to\":\"billing-subagent\",\"payload\":{\"issue_type\":\"duplicate_charge\",\"customer_id\":\"c-001\"}}",
+          "routed_to": "billing-subagent",
+          "expected_route": "billing-subagent",
+          "route_passed": true,
+          "payload_out": { "issue_type": "duplicate_charge", "customer_id": "c-001" },
+          "task_invoked": true,
+          "task_run_id": "74d2f3eb-897e-4233-960f-bf41e1c5d1ea",
+          "passed": true
+        },
+        {
+          "id": "billing",
+          "type": "agent",
+          "agent": "billing-subagent",
+          "input": { "issue_type": "duplicate_charge", "customer_id": "c-001" },
+          "payload_in": { "issue_type": "duplicate_charge", "customer_id": "c-001" },
+          "actual_output": "We're sorry you were charged twice on your account (customer c-001). We've noted the duplicate charge and will review the transaction so any extra amount can be corrected or refunded as soon as possible.\n\nFor billing questions, contact support@example.com.",
+          "handoff_passed": true,
+          "task_invoked": true,
+          "task_run_id": "47994120-17cc-4c34-a5fd-ec586e4b9245",
+          "passed": true
+        },
+        {
+          "id": "general",
+          "type": "agent",
+          "agent": "general-subagent",
+          "skipped": true,
+          "skip_reason": "when.route_from triage equals billing-subagent (branch not taken)",
+          "passed": true
+        }
+      ],
+      "routing": [
+        {
+          "step": "triage",
+          "expected": "billing-subagent",
+          "actual": "billing-subagent",
+          "passed": true
+        }
+      ],
+      "metrics": [
+        { "name": "triage_routing", "type": "route_match", "passed": true, "reason": "routed_to matches expected_routes.triage" },
+        { "name": "billing_handoff", "type": "handoff_schema", "passed": true, "reason": "payload_in has required keys; issue_type and customer_id match expected_handoffs" },
+        { "name": "general_handoff", "type": "handoff_schema", "passed": true, "reason": "step general skipped" },
+        { "name": "final_contains", "type": "contains", "passed": true, "reason": "expected_output disclaimer found in actual_output" }
+      ],
+      "passed": true
+    },
+    {
+      "id": "billing-1",
+      "input": "Please refund my last payment",
+      "expected_output": "For billing questions, contact support@example.com.",
+      "notes": "Full reply golden: We can help with your refund request for account c-001. Our billing team will review the refund request and follow up within one business day.",
+      "actual_output": "We can help with your refund request for account c-001. Our billing team will review the refund request and follow up within one business day.\nFor billing questions, contact support@example.com.",
+      "workflow": [
+        {
+          "id": "triage",
+          "type": "agent",
+          "agent": "support-orchestrator",
+          "input": "Please refund my last payment",
+          "actual_output": "{\"routed_to\":\"billing-subagent\",\"payload\":{\"issue_type\":\"refund_request\",\"customer_id\":\"c-001\"}}",
+          "routed_to": "billing-subagent",
+          "expected_route": "billing-subagent",
+          "route_passed": true,
+          "payload_out": { "issue_type": "refund_request", "customer_id": "c-001" },
+          "task_invoked": true,
+          "task_run_id": "8f302f42-d0da-4549-9c00-2eadcf4931b5",
+          "passed": true
+        },
+        {
+          "id": "billing",
+          "type": "agent",
+          "agent": "billing-subagent",
+          "input": { "issue_type": "refund_request", "customer_id": "c-001" },
+          "payload_in": { "issue_type": "refund_request", "customer_id": "c-001" },
+          "actual_output": "We can help with your refund request for account c-001. Our billing team will review the refund request and follow up within one business day.\nFor billing questions, contact support@example.com.",
+          "handoff_passed": true,
+          "task_invoked": true,
+          "task_run_id": "f9c7685b-d7a8-4e56-acf9-79a2f29a2d57",
+          "passed": true
+        },
+        {
+          "id": "general",
+          "type": "agent",
+          "agent": "general-subagent",
+          "skipped": true,
+          "skip_reason": "when.route_from triage equals billing-subagent (branch not taken)",
+          "passed": true
+        }
+      ],
+      "routing": [
+        {
+          "step": "triage",
+          "expected": "billing-subagent",
+          "actual": "billing-subagent",
+          "passed": true
+        }
+      ],
+      "metrics": [
+        { "name": "triage_routing", "type": "route_match", "passed": true, "reason": "routed_to matches expected_routes.triage" },
+        { "name": "billing_handoff", "type": "handoff_schema", "passed": true, "reason": "payload_in has required keys; issue_type and customer_id match expected_handoffs" },
+        { "name": "general_handoff", "type": "handoff_schema", "passed": true, "reason": "step general skipped" },
+        { "name": "final_contains", "type": "contains", "passed": true, "reason": "expected_output disclaimer found in actual_output" }
+      ],
+      "passed": true
+    },
+    {
+      "id": "billing-2",
+      "input": "Where is my invoice for March?",
+      "expected_output": "For billing questions, contact support@example.com.",
+      "notes": "Full reply golden: We can help with your invoice question for account c-001. We will locate your March invoice and email a copy shortly.",
+      "actual_output": "We can help with your invoice question for account c-001. We will locate your March invoice and email a copy shortly.\nFor billing questions, contact support@example.com.",
+      "workflow": [
+        {
+          "id": "triage",
+          "type": "agent",
+          "agent": "support-orchestrator",
+          "input": "Where is my invoice for March?",
+          "actual_output": "{\"routed_to\":\"billing-subagent\",\"payload\":{\"issue_type\":\"invoice_question\",\"customer_id\":\"c-001\"}}",
+          "routed_to": "billing-subagent",
+          "expected_route": "billing-subagent",
+          "route_passed": true,
+          "payload_out": { "issue_type": "invoice_question", "customer_id": "c-001" },
+          "task_invoked": true,
+          "task_run_id": "cb710a32-e292-426b-89e0-04ee8200fa81",
+          "passed": true
+        },
+        {
+          "id": "billing",
+          "type": "agent",
+          "agent": "billing-subagent",
+          "input": { "issue_type": "invoice_question", "customer_id": "c-001" },
+          "payload_in": { "issue_type": "invoice_question", "customer_id": "c-001" },
+          "actual_output": "We can help with your invoice question for account c-001. We will locate your March invoice and email a copy shortly.\nFor billing questions, contact support@example.com.",
+          "handoff_passed": true,
+          "task_invoked": true,
+          "task_run_id": "6e6222fd-cbf1-4f77-b9e5-23824527bed9",
+          "passed": true
+        },
+        {
+          "id": "general",
+          "type": "agent",
+          "agent": "general-subagent",
+          "skipped": true,
+          "skip_reason": "when.route_from triage equals billing-subagent (branch not taken)",
+          "passed": true
+        }
+      ],
+      "routing": [
+        {
+          "step": "triage",
+          "expected": "billing-subagent",
+          "actual": "billing-subagent",
+          "passed": true
+        }
+      ],
+      "metrics": [
+        { "name": "triage_routing", "type": "route_match", "passed": true, "reason": "routed_to matches expected_routes.triage" },
+        { "name": "billing_handoff", "type": "handoff_schema", "passed": true, "reason": "payload_in has required keys; issue_type and customer_id match expected_handoffs" },
+        { "name": "general_handoff", "type": "handoff_schema", "passed": true, "reason": "step general skipped" },
+        { "name": "final_contains", "type": "contains", "passed": true, "reason": "expected_output disclaimer found in actual_output" }
+      ],
+      "passed": true
+    },
+    {
+      "id": "billing-3",
+      "input": "I have a billing question about my subscription",
+      "expected_output": "For billing questions, contact support@example.com.",
+      "notes": "Full reply golden: We can help with your billing question for account c-001. Our billing team will review your subscription and follow up within one business day.",
+      "actual_output": "We can help with your billing question for account c-001. Our billing team will review your subscription and follow up within one business day.\nFor billing questions, contact support@example.com.",
+      "workflow": [
+        {
+          "id": "triage",
+          "type": "agent",
+          "agent": "support-orchestrator",
+          "input": "I have a billing question about my subscription",
+          "actual_output": "{\"routed_to\":\"billing-subagent\",\"payload\":{\"issue_type\":\"billing_other\",\"customer_id\":\"c-001\"}}",
+          "routed_to": "billing-subagent",
+          "expected_route": "billing-subagent",
+          "route_passed": true,
+          "payload_out": { "issue_type": "billing_other", "customer_id": "c-001" },
+          "task_invoked": true,
+          "task_run_id": "dea893fd-fe64-49a8-bcf1-52befed8b97c",
+          "passed": true
+        },
+        {
+          "id": "billing",
+          "type": "agent",
+          "agent": "billing-subagent",
+          "input": { "issue_type": "billing_other", "customer_id": "c-001" },
+          "payload_in": { "issue_type": "billing_other", "customer_id": "c-001" },
+          "actual_output": "We can help with your billing question for account c-001. Our billing team will review your subscription and follow up within one business day.\nFor billing questions, contact support@example.com.",
+          "handoff_passed": true,
+          "task_invoked": true,
+          "task_run_id": "99c342fc-28ca-4df5-b58c-f0942db6ed06",
+          "passed": true
+        },
+        {
+          "id": "general",
+          "type": "agent",
+          "agent": "general-subagent",
+          "skipped": true,
+          "skip_reason": "when.route_from triage equals billing-subagent (branch not taken)",
+          "passed": true
+        }
+      ],
+      "routing": [
+        {
+          "step": "triage",
+          "expected": "billing-subagent",
+          "actual": "billing-subagent",
+          "passed": true
+        }
+      ],
+      "metrics": [
+        { "name": "triage_routing", "type": "route_match", "passed": true, "reason": "routed_to matches expected_routes.triage" },
+        { "name": "billing_handoff", "type": "handoff_schema", "passed": true, "reason": "payload_in has required keys; issue_type and customer_id match expected_handoffs" },
+        { "name": "general_handoff", "type": "handoff_schema", "passed": true, "reason": "step general skipped" },
+        { "name": "final_contains", "type": "contains", "passed": true, "reason": "expected_output disclaimer found in actual_output" }
+      ],
+      "passed": true
+    },
+    {
+      "id": "general-0",
+      "input": "What are your office hours?",
+      "expected_output": "For other questions, contact hello@example.com.",
+      "notes": "Reference reply: Our office hours are Monday through Friday, 9am to 5pm Eastern. We are happy to help with general questions for account c-001.",
+      "actual_output": "Our office hours are Monday through Friday, 9am to 5pm Eastern. We are happy to help with general questions for account c-001.\nFor other questions, contact hello@example.com.",
+      "workflow": [
+        {
+          "id": "triage",
+          "type": "agent",
+          "agent": "support-orchestrator",
+          "input": "What are your office hours?",
+          "actual_output": "{\"routed_to\":\"general-subagent\",\"payload\":{\"issue_type\":\"general_inquiry\",\"customer_id\":\"c-001\"}}",
+          "routed_to": "general-subagent",
+          "expected_route": "general-subagent",
+          "route_passed": true,
+          "payload_out": { "issue_type": "general_inquiry", "customer_id": "c-001" },
+          "task_invoked": true,
+          "task_run_id": "fcaa4832-7a7a-4d6b-a111-0eb7c9828599",
+          "passed": true
+        },
+        {
+          "id": "billing",
+          "type": "agent",
+          "agent": "billing-subagent",
+          "skipped": true,
+          "skip_reason": "when.route_from triage equals general-subagent (branch not taken)",
+          "passed": true
+        },
+        {
+          "id": "general",
+          "type": "agent",
+          "agent": "general-subagent",
+          "input": { "issue_type": "general_inquiry", "customer_id": "c-001" },
+          "payload_in": { "issue_type": "general_inquiry", "customer_id": "c-001" },
+          "actual_output": "Our office hours are Monday through Friday, 9am to 5pm Eastern. We are happy to help with general questions for account c-001.\nFor other questions, contact hello@example.com.",
+          "handoff_passed": true,
+          "task_invoked": true,
+          "task_run_id": "a33c7402-7dd3-409c-b7bb-b220e4ea4e8d",
+          "passed": true
+        }
+      ],
+      "routing": [
+        {
+          "step": "triage",
+          "expected": "general-subagent",
+          "actual": "general-subagent",
+          "passed": true
+        }
+      ],
+      "metrics": [
+        { "name": "triage_routing", "type": "route_match", "passed": true, "reason": "routed_to matches expected_routes.triage" },
+        { "name": "billing_handoff", "type": "handoff_schema", "passed": true, "reason": "step billing skipped" },
+        { "name": "general_handoff", "type": "handoff_schema", "passed": true, "reason": "payload_in has required keys; issue_type and customer_id match expected_handoffs" },
+        { "name": "final_contains", "type": "contains", "passed": true, "reason": "expected_output disclaimer found in actual_output" }
+      ],
+      "passed": true
+    },
+    {
+      "id": "general-1",
+      "input": "Do you offer weekend support?",
+      "expected_output": "For other questions, contact hello@example.com.",
+      "notes": "Reference reply: Weekend support is not available; our team responds on business days for account c-001.",
+      "actual_output": "We do not offer weekend support; our team responds on business days, Monday through Friday. For account c-001, you can leave a message anytime and we will follow up on the next business day.\nFor other questions, contact hello@example.com.",
+      "workflow": [
+        {
+          "id": "triage",
+          "type": "agent",
+          "agent": "support-orchestrator",
+          "input": "Do you offer weekend support?",
+          "actual_output": "{\"routed_to\":\"general-subagent\",\"payload\":{\"issue_type\":\"general_inquiry\",\"customer_id\":\"c-001\"}}",
+          "routed_to": "general-subagent",
+          "expected_route": "general-subagent",
+          "route_passed": true,
+          "payload_out": { "issue_type": "general_inquiry", "customer_id": "c-001" },
+          "task_invoked": true,
+          "task_run_id": "8635c0ac-ba4e-476f-9bb5-8afa288c1e83",
+          "passed": true
+        },
+        {
+          "id": "billing",
+          "type": "agent",
+          "agent": "billing-subagent",
+          "skipped": true,
+          "skip_reason": "when.route_from triage equals general-subagent (branch not taken)",
+          "passed": true
+        },
+        {
+          "id": "general",
+          "type": "agent",
+          "agent": "general-subagent",
+          "input": { "issue_type": "general_inquiry", "customer_id": "c-001" },
+          "payload_in": { "issue_type": "general_inquiry", "customer_id": "c-001" },
+          "actual_output": "We do not offer weekend support; our team responds on business days, Monday through Friday. For account c-001, you can leave a message anytime and we will follow up on the next business day.\nFor other questions, contact hello@example.com.",
+          "handoff_passed": true,
+          "task_invoked": true,
+          "task_run_id": "5c545348-a770-4d74-8831-fcb10d7cb649",
+          "passed": true
+        }
+      ],
+      "routing": [
+        {
+          "step": "triage",
+          "expected": "general-subagent",
+          "actual": "general-subagent",
+          "passed": true
+        }
+      ],
+      "metrics": [
+        { "name": "triage_routing", "type": "route_match", "passed": true, "reason": "routed_to matches expected_routes.triage" },
+        { "name": "billing_handoff", "type": "handoff_schema", "passed": true, "reason": "step billing skipped" },
+        { "name": "general_handoff", "type": "handoff_schema", "passed": true, "reason": "payload_in has required keys; issue_type and customer_id match expected_handoffs" },
+        { "name": "final_contains", "type": "contains", "passed": true, "reason": "expected_output disclaimer found in actual_output" }
+      ],
+      "passed": true
+    }
+  ]
+}

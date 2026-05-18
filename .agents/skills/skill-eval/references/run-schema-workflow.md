@@ -46,6 +46,8 @@ only; workflow runs include `bundle`, `workflow`, `workflow_id`.
 | `handoff_passed` | no | handoff_schema metric result |
 | `task_invoked` | yes (agent steps) | `true` when this step was run via the Task tool (sub-agent) |
 | `task_run_id` | yes (agent steps) | Sub-agent run id from Task (for traceability in eval UI) |
+| `skipped` | no | `true` when step was not run (conditional `when` or `optional`) |
+| `skip_reason` | no | Human-readable skip explanation |
 
 ## cases[].metrics[]
 
