@@ -140,7 +140,8 @@ Run skill-eval for support-triage-branched
 Legacy linear bundles (`support-triage`, `support-triage-general`) remain valid for
 narrower, single-route CI checks.
 
-## Parallel steps
+## Parallel steps (Phase 5)
 
-Not in scope for this phase. Steps still run **sequentially**; only branch **skip**
-is conditional. Parallel agent steps remain a future extension.
+Not in scope for Phase 4. Steps still run **sequentially**; only branch **skip** is
+conditional. Concurrent multi-step groups are Phase 5 — see
+[parallel-steps.md](parallel-steps.md) and README roadmap.

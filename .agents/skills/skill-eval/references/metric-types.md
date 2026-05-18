@@ -141,8 +141,9 @@ When a workflow step has `skipped: true` in `cases[].workflow[]`:
 
 See [conditional-branches.md](conditional-branches.md).
 
-## Future types
+## Future types (Phase 5)
 
-Parallel workflow steps — see [workflow-chain.md](workflow-chain.md).
+Parallel workflow steps — [parallel-steps.md](parallel-steps.md). README roadmap
+includes an implementer checklist.
 
 Keep scoring deterministic unless the user explicitly wants LLM judging.

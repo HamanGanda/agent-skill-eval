@@ -14,7 +14,7 @@ See also [workflow-chain.md](workflow-chain.md), [metric-types.md](metric-types.
 | Invocation | **Task tool** — one sub-agent per `type: "agent"` step (**required by default**) |
 | Branching | **Conditional** — `when.route_from` skips branch steps; see [conditional-branches.md](conditional-branches.md). Linear single-route bundles still supported. |
 
-Parallel agent steps remain future work.
+Parallel agent steps are Phase 5 — see [parallel-steps.md](parallel-steps.md).
 
 ## Invoke agent step (required — default)
 

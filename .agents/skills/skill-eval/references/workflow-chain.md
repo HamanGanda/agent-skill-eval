@@ -1,7 +1,7 @@
 # Workflow & skill chain (spec)
 
-**Status:** Phase 1–4 implemented (`llm_rubric`, conditional branches). Parallel
-steps remain future work — see [conditional-branches.md](conditional-branches.md).
+**Status:** Phase 1–4 implemented (`llm_rubric`, conditional branches). Phase 5
+parallel steps — spec only: [parallel-steps.md](parallel-steps.md).
 
 Extends single-skill evals to **ordered steps** (skills or sub-agents) with
 per-step outputs, routing checks, and handoff validation.
@@ -421,7 +421,8 @@ final reply tone (optional), `exact` or `contains` on required disclaimer text.
 | **1** | `skill_chain` + `workflow.json` + `step_exact` + `cases[].workflow[]` — **done** |
 | **2** | Example bundle `evals/greeting-pipeline/` — **done** |
 | **3** | Agent steps, `route_match`, `handoff_schema`, `cases[].routing[]` — **done** |
-| **4** | `llm_rubric` — **done**; conditional branches (`when`, `last_executed`) — **done**; parallel steps — pending |
+| **4** | `llm_rubric` — **done**; conditional branches (`when`, `last_executed`) — **done** |
+| **5** | Parallel workflow steps (concurrent Task per group, join step) — **pending** — [parallel-steps.md](parallel-steps.md) |
 
 Example bundles: `evals/support-triage/`, `evals/support-triage-general/`,
 `evals/support-triage-branched/`.

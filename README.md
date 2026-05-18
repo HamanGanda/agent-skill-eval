@@ -2,7 +2,7 @@
 
 A small repo for **evaluating Cursor agent skills** without a separate Python app or
 external eval platform. Skills define behavior; eval bundles define test cases and
-scoring; an agent runs **skill-eval** to execute tests and write JSON results.
+scoring; an agent runs **skill-eval** to exOkay,ecute tests and write JSON results.
 
 ## Project layout
 
@@ -203,7 +203,37 @@ Full instructions: `.agents/skills/skill-eval/SKILL.md`.
 
 - **Phase 1–2** — skill chains, `workflow.json`, `step_exact` (implemented)
 - **Phase 3** — agent steps, `route_match`, `handoff_schema` (implemented)
-- **Phase 4** — `llm_rubric`, conditional branches (`when`, `last_executed`) (implemented); parallel steps (not yet)
+- **Phase 4** — `llm_rubric`, conditional branches (`when`, `last_executed`) (implemented)
+- **Phase 5** — parallel workflow steps (not yet) — see below
 
 Details: `.agents/skills/skill-eval/references/workflow-chain.md`,
 `.agents/skills/skill-eval/references/conditional-branches.md`.
+
+### Phase 5: parallel steps (not implemented)
+
+**Goal:** Run multiple workflow steps **at the same time** within one case (e.g. billing
++ compliance sub-agents after triage), then optionally **join** outputs in a later step.
+
+This is **not** the same as Phase 4 conditional branches, which still run steps **one
+after another** and **skip** inactive paths.
+
+| | Conditional branches (Phase 4) | Parallel steps (Phase 5) |
+|--|--------------------------------|---------------------------|
+| Question | Which single path runs? | Which steps run together? |
+| Mechanism | `when` on each step | Parallel group in `workflow.json` |
+| Example | `support-triage-branched` | TBD — e.g. `support-triage-parallel` |
+
+**For implementers (next agent):**
+
+1. Read the full spec:
+   `.agents/skills/skill-eval/references/parallel-steps.md`
+2. Choose workflow syntax (nested `parallel` block vs flat `parallel_group` id) and
+   document the decision in that file.
+3. Extend skill-eval execution: spawn multiple **Task** sub-agents per parallel group
+   per case; record `parallel_group` on each step in run JSON.
+4. Add input bindings such as `parallel.<group_id>.outputs` for join steps.
+5. Add an example eval bundle under `evals/`, run it, commit passing `results/`.
+6. Update SKILL.md, workflow-chain phase table, metric-types, and this README.
+
+**Suggested first bundle:** triage → parallel `[billing, audit]` → merge skill.
+Do not change `support-triage-branched` goldens; add a new bundle instead.
