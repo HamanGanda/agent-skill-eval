@@ -1,0 +1,22 @@
+[
+  {
+    "id": "0",
+    "input": "What are your office hours?",
+    "expected_routes": { "triage": "general-subagent" },
+    "expected_handoffs": {
+      "general": { "issue_type": "general_inquiry", "customer_id": "present" }
+    },
+    "expected_output": "For other questions, contact hello@example.com.",
+    "notes": "Reference reply: Our office hours are Monday through Friday, 9am to 5pm Eastern. We are happy to help with general questions for account c-001."
+  },
+  {
+    "id": "1",
+    "input": "Do you offer weekend support?",
+    "expected_routes": { "triage": "general-subagent" },
+    "expected_handoffs": {
+      "general": { "issue_type": "general_inquiry", "customer_id": "present" }
+    },
+    "expected_output": "For other questions, contact hello@example.com.",
+    "notes": "Reference reply: Weekend support is not available; our team responds on business days for account c-001."
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "input": "alice",
+    "expected_steps": { "normalize": "alice", "greet": "Hello, Alice!" },
+    "expected_output": "Hello, Alice!"
+  },
+  {
+    "input": "BOB",
+    "expected_steps": { "normalize": "BOB", "greet": "Hello, Bob!" },
+    "expected_output": "Hello, Bob!"
+  },
+  {
+    "input": "mary jane",
+    "expected_steps": { "normalize": "mary jane", "greet": "Hello, Mary Jane!" },
+    "expected_output": "Hello, Mary Jane!"
+  },
+  {
+    "input": "Haman",
+    "expected_steps": { "normalize": "Haman", "greet": "Hello, Haman!" },
+    "expected_output": "Hello, Haman!"
+  },
+  {
+    "input": "",
+    "expected_steps": { "normalize": "", "greet": "Hello, Friend!" },
+    "expected_output": "Hello, Friend!"
+  },
+  {
+    "input": "   ",
+    "expected_steps": { "normalize": "", "greet": "Hello, Friend!" },
+    "expected_output": "Hello, Friend!"
+  },
+  {
+    "input": "  jean-luc  ",
+    "expected_steps": { "normalize": "jean-luc", "greet": "Hello, Jean-luc!" },
+    "expected_output": "Hello, Jean-luc!"
+  },
+  {
+    "input": "o'brien",
+    "expected_steps": { "normalize": "o'brien", "greet": "Hello, O'brien!" },
+    "expected_output": "Hello, O'brien!"
+  },
+  {
+    "input": "SAM",
+    "expected_steps": { "normalize": "SAM", "greet": "Hello, Sam!" },
+    "expected_output": "Hello, Sam!"
+  },
+  {
+    "input": "anna   maria",
+    "expected_steps": { "normalize": "anna maria", "greet": "Hello, Anna Maria!" },
+    "expected_output": "Hello, Anna Maria!"
+  },
+  {
+    "input": "x",
+    "expected_steps": { "normalize": "x", "greet": "Hello, X!" },
+    "expected_output": "Hello, X!"
+  },
+  {
+    "input": "WORLD",
+    "expected_steps": { "normalize": "WORLD", "greet": "Hello, World!" },
+    "expected_output": "Hello, World!"
+  },
+  {
+    "input": "  pat  ",
+    "expected_steps": { "normalize": "pat", "greet": "Hello, Pat!" },
+    "expected_output": "Hello, Pat!"
+  },
+  {
+    "input": "lee ann",
+    "expected_steps": { "normalize": "lee ann", "greet": "Hello, Lee Ann!" },
+    "expected_output": "Hello, Lee Ann!"
+  },
+  {
+    "input": "  bob!!!  ",
+    "expected_steps": { "normalize": "bob", "greet": "Hello, Bob!" },
+    "expected_output": "Hello, Bob!"
+  },
+  {
+    "input": "mcdonald",
+    "expected_steps": { "normalize": "mcdonald", "greet": "Hello, Mcdonald!" },
+    "expected_output": "Hello, Mcdonald!"
+  }
+]

@@ -1,0 +1,114 @@
+{
+  "bundle": "support-triage-general",
+  "workflow_id": "support-triage-general",
+  "workflow": "evals/support-triage-general/workflow.json",
+  "skill": "support-triage-general",
+  "run_id": "2026-05-18T232821Z",
+  "run_at": "2026-05-18T23:28:21Z",
+  "dataset": "evals/support-triage-general/dataset.json",
+  "metrics": "evals/support-triage-general/metrics.json",
+  "target_skill": "evals/support-triage-general/workflow.json",
+  "agent_invoke": "task",
+  "summary": {
+    "passed": 1,
+    "failed": 1,
+    "total": 2,
+    "pass_rate": 0.5
+  },
+  "cases": [
+    {
+      "input": "What are your office hours?",
+      "expected_output": "Our office hours are Monday through Friday, 9am to 5pm Eastern. We are happy to help with general questions for account c-001.\nFor other questions, contact hello@example.com.",
+      "actual_output": "Our office hours are Monday through Friday, 9am to 5pm Eastern. We are happy to help with general questions for account c-001.\nFor other questions, contact hello@example.com.",
+      "workflow": [
+        {
+          "id": "triage",
+          "type": "agent",
+          "agent": "support-orchestrator",
+          "input": "What are your office hours?",
+          "actual_output": "{\"routed_to\":\"general-subagent\",\"payload\":{\"issue_type\":\"general_inquiry\",\"customer_id\":\"c-001\"}}",
+          "routed_to": "general-subagent",
+          "expected_route": "general-subagent",
+          "route_passed": true,
+          "payload_out": { "issue_type": "general_inquiry", "customer_id": "c-001" },
+          "task_invoked": true,
+          "task_run_id": "b5d2d231-741a-4a62-88d5-dbf48e16808e",
+          "passed": true
+        },
+        {
+          "id": "general",
+          "type": "agent",
+          "agent": "general-subagent",
+          "input": { "issue_type": "general_inquiry", "customer_id": "c-001" },
+          "payload_in": { "issue_type": "general_inquiry", "customer_id": "c-001" },
+          "actual_output": "Our office hours are Monday through Friday, 9am to 5pm Eastern. We are happy to help with general questions for account c-001.\nFor other questions, contact hello@example.com.",
+          "handoff_passed": true,
+          "task_invoked": true,
+          "task_run_id": "1a469d85-7dd1-4303-af89-4c729b7c4937",
+          "passed": true
+        }
+      ],
+      "routing": [
+        {
+          "step": "triage",
+          "expected": "general-subagent",
+          "actual": "general-subagent",
+          "passed": true
+        }
+      ],
+      "metrics": [
+        { "name": "triage_routing", "type": "route_match", "passed": true, "reason": "routed_to matches expected_routes.triage" },
+        { "name": "general_handoff", "type": "handoff_schema", "passed": true, "reason": "payload_in has required keys; issue_type and customer_id match expected_handoffs" },
+        { "name": "final_exact", "type": "exact", "passed": true, "reason": "actual_output matches expected_output" }
+      ],
+      "passed": true
+    },
+    {
+      "input": "Do you offer weekend support?",
+      "expected_output": "Weekend support is not available; our team responds on business days for account c-001.\nFor other questions, contact hello@example.com.",
+      "actual_output": "Our support team is available on business days only; we do not offer weekend support. We will respond to your request during our regular business hours.\n\nYour account (c-001) is on file for this inquiry.\n\nFor other questions, contact hello@example.com.",
+      "workflow": [
+        {
+          "id": "triage",
+          "type": "agent",
+          "agent": "support-orchestrator",
+          "input": "Do you offer weekend support?",
+          "actual_output": "{\"routed_to\":\"general-subagent\",\"payload\":{\"issue_type\":\"general_inquiry\",\"customer_id\":\"c-001\"}}",
+          "routed_to": "general-subagent",
+          "expected_route": "general-subagent",
+          "route_passed": true,
+          "payload_out": { "issue_type": "general_inquiry", "customer_id": "c-001" },
+          "task_invoked": true,
+          "task_run_id": "47b26605-6d2a-4d99-8f47-dd24474a41fc",
+          "passed": true
+        },
+        {
+          "id": "general",
+          "type": "agent",
+          "agent": "general-subagent",
+          "input": { "issue_type": "general_inquiry", "customer_id": "c-001" },
+          "payload_in": { "issue_type": "general_inquiry", "customer_id": "c-001" },
+          "actual_output": "Our support team is available on business days only; we do not offer weekend support. We will respond to your request during our regular business hours.\n\nYour account (c-001) is on file for this inquiry.\n\nFor other questions, contact hello@example.com.",
+          "handoff_passed": true,
+          "task_invoked": true,
+          "task_run_id": "bb674bd6-85ae-40b4-afd6-b7ff695556d1",
+          "passed": false
+        }
+      ],
+      "routing": [
+        {
+          "step": "triage",
+          "expected": "general-subagent",
+          "actual": "general-subagent",
+          "passed": true
+        }
+      ],
+      "metrics": [
+        { "name": "triage_routing", "type": "route_match", "passed": true, "reason": "routed_to matches expected_routes.triage" },
+        { "name": "general_handoff", "type": "handoff_schema", "passed": true, "reason": "payload_in has required keys; issue_type and customer_id match expected_handoffs" },
+        { "name": "final_exact", "type": "exact", "passed": false, "reason": "actual_output differs from expected_output (wording from Task sub-agent)" }
+      ],
+      "passed": false
+    }
+  ]
+}

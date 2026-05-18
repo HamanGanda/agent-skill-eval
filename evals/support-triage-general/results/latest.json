@@ -1,0 +1,119 @@
+{
+  "bundle": "support-triage-general",
+  "workflow_id": "support-triage-general",
+  "workflow": "evals/support-triage-general/workflow.json",
+  "skill": "support-triage-general",
+  "run_id": "2026-05-18T233311Z",
+  "run_at": "2026-05-18T23:33:11Z",
+  "dataset": "evals/support-triage-general/dataset.json",
+  "metrics": "evals/support-triage-general/metrics.json",
+  "target_skill": "evals/support-triage-general/workflow.json",
+  "agent_invoke": "task",
+  "judge_runs": [
+    {
+      "metric": "reply_semantics",
+      "type": "llm_rubric",
+      "task_run_id": "dd1137ea-1313-41ac-b671-5bc8eeefac88",
+      "case_ids": ["0", "1"],
+      "threshold": 0.8
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 0,
+    "total": 2,
+    "pass_rate": 1.0
+  },
+  "cases": [
+    {
+      "id": "0",
+      "input": "What are your office hours?",
+      "expected_output": "For other questions, contact hello@example.com.",
+      "notes": "Reference reply: Our office hours are Monday through Friday, 9am to 5pm Eastern. We are happy to help with general questions for account c-001.",
+      "actual_output": "Our office hours are Monday through Friday, 9am to 5pm Eastern. We are happy to help with general questions for account c-001.\nFor other questions, contact hello@example.com.",
+      "workflow": [
+        {
+          "id": "triage",
+          "type": "agent",
+          "agent": "support-orchestrator",
+          "input": "What are your office hours?",
+          "actual_output": "{\"routed_to\":\"general-subagent\",\"payload\":{\"issue_type\":\"general_inquiry\",\"customer_id\":\"c-001\"}}",
+          "routed_to": "general-subagent",
+          "expected_route": "general-subagent",
+          "route_passed": true,
+          "payload_out": { "issue_type": "general_inquiry", "customer_id": "c-001" },
+          "task_invoked": true,
+          "task_run_id": "ac334958-5fb2-485a-ad3d-ef1a9061c7f7",
+          "passed": true
+        },
+        {
+          "id": "general",
+          "type": "agent",
+          "agent": "general-subagent",
+          "input": { "issue_type": "general_inquiry", "customer_id": "c-001" },
+          "payload_in": { "issue_type": "general_inquiry", "customer_id": "c-001" },
+          "actual_output": "Our office hours are Monday through Friday, 9am to 5pm Eastern. We are happy to help with general questions for account c-001.\nFor other questions, contact hello@example.com.",
+          "handoff_passed": true,
+          "task_invoked": true,
+          "task_run_id": "1bc341d9-4135-4bbe-9ba9-ffc94ff547a0",
+          "passed": true
+        }
+      ],
+      "routing": [
+        { "step": "triage", "expected": "general-subagent", "actual": "general-subagent", "passed": true }
+      ],
+      "metrics": [
+        { "name": "triage_routing", "type": "route_match", "passed": true, "reason": "routed_to matches expected_routes.triage" },
+        { "name": "general_handoff", "type": "handoff_schema", "passed": true, "reason": "payload_in has required keys; issue_type and customer_id match expected_handoffs" },
+        { "name": "final_contains", "type": "contains", "passed": true, "reason": "expected_output disclaimer found in actual_output" },
+        { "name": "reply_semantics", "type": "llm_rubric", "passed": true, "score": 1.0, "threshold": 0.8, "reason": "States Mon–Fri 9am–5pm Eastern, mentions c-001, professional tone; answers office-hours question." }
+      ],
+      "passed": true
+    },
+    {
+      "id": "1",
+      "input": "Do you offer weekend support?",
+      "expected_output": "For other questions, contact hello@example.com.",
+      "notes": "Reference reply: Weekend support is not available; our team responds on business days for account c-001.",
+      "actual_output": "Weekend support is not available. Our team responds on business days and is happy to help with general questions for account c-001.\nFor other questions, contact hello@example.com.",
+      "workflow": [
+        {
+          "id": "triage",
+          "type": "agent",
+          "agent": "support-orchestrator",
+          "input": "Do you offer weekend support?",
+          "actual_output": "{\"routed_to\":\"general-subagent\",\"payload\":{\"issue_type\":\"general_inquiry\",\"customer_id\":\"c-001\"}}",
+          "routed_to": "general-subagent",
+          "expected_route": "general-subagent",
+          "route_passed": true,
+          "payload_out": { "issue_type": "general_inquiry", "customer_id": "c-001" },
+          "task_invoked": true,
+          "task_run_id": "233fd08a-a428-427f-af2e-8558e9883414",
+          "passed": true
+        },
+        {
+          "id": "general",
+          "type": "agent",
+          "agent": "general-subagent",
+          "input": { "issue_type": "general_inquiry", "customer_id": "c-001" },
+          "payload_in": { "issue_type": "general_inquiry", "customer_id": "c-001" },
+          "actual_output": "Weekend support is not available. Our team responds on business days and is happy to help with general questions for account c-001.\nFor other questions, contact hello@example.com.",
+          "handoff_passed": true,
+          "task_invoked": true,
+          "task_run_id": "668ad70d-ac2c-41fb-b7a5-1d1d4481512e",
+          "passed": true
+        }
+      ],
+      "routing": [
+        { "step": "triage", "expected": "general-subagent", "actual": "general-subagent", "passed": true }
+      ],
+      "metrics": [
+        { "name": "triage_routing", "type": "route_match", "passed": true, "reason": "routed_to matches expected_routes.triage" },
+        { "name": "general_handoff", "type": "handoff_schema", "passed": true, "reason": "payload_in has required keys; issue_type and customer_id match expected_handoffs" },
+        { "name": "final_contains", "type": "contains", "passed": true, "reason": "expected_output disclaimer found in actual_output" },
+        { "name": "reply_semantics", "type": "llm_rubric", "passed": true, "score": 1.0, "threshold": 0.8, "reason": "States no weekend support and business-day responses; mentions c-001; matches rubric semantics." }
+      ],
+      "passed": true
+    }
+  ]
+}

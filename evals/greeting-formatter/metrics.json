@@ -1,0 +1,9 @@
+{
+  "metrics": [
+    {
+      "name": "exact_match",
+      "type": "exact",
+      "threshold": 1.0
+    }
+  ]
+}

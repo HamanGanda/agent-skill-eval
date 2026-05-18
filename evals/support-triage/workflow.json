@@ -1,0 +1,30 @@
+{
+  "id": "support-triage",
+  "agent_invoke": "task",
+  "description": "Route support message, then run billing sub-agent on handoff payload",
+  "steps": [
+    {
+      "id": "triage",
+      "type": "agent",
+      "agent": "support-orchestrator",
+      "input_from": "case.input",
+      "route": {
+        "expected": "billing-subagent",
+        "allowed": ["billing-subagent", "general-subagent", "billing"],
+        "aliases": {
+          "billing": "billing-subagent"
+        }
+      }
+    },
+    {
+      "id": "billing",
+      "type": "agent",
+      "agent": "billing-subagent",
+      "input_from": "step.triage.payload",
+      "handoff": {
+        "required_keys": ["issue_type", "customer_id"]
+      }
+    }
+  ],
+  "final_output_from": "step.billing.output"
+}

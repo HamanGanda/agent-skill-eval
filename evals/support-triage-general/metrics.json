@@ -1,0 +1,31 @@
+{
+  "metrics": [
+    {
+      "name": "run_workflow",
+      "type": "skill_chain",
+      "workflow": "workflow.json"
+    },
+    {
+      "name": "triage_routing",
+      "type": "route_match",
+      "step": "triage"
+    },
+    {
+      "name": "general_handoff",
+      "type": "handoff_schema",
+      "step": "general",
+      "required_keys": ["issue_type", "customer_id"],
+      "payload_field": "payload_in"
+    },
+    {
+      "name": "final_contains",
+      "type": "contains"
+    },
+    {
+      "name": "reply_semantics",
+      "type": "llm_rubric",
+      "criteria": "Reply appropriately answers the user's general support question. For office-hours questions: state Monday–Friday 9am–5pm Eastern (or equivalent). For weekend-support questions: state that weekend support is not available and responses happen on business days. Mention account c-001 when natural. Helpful professional tone. Exact wording need not match reference; semantic equivalence is sufficient.",
+      "threshold": 0.8
+    }
+  ]
+}

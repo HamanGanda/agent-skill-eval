@@ -1,0 +1,38 @@
+[
+  {
+    "input": "I was double-charged on my card",
+    "expected_routes": { "triage": "billing-subagent" },
+    "expected_handoffs": {
+      "billing": { "issue_type": "duplicate_charge", "customer_id": "present" }
+    },
+    "expected_output": "For billing questions, contact support@example.com.",
+    "notes": "Full reply golden: We are sorry about the duplicate charge on your account c-001. Our billing team will review the duplicate charge and follow up within one business day."
+  },
+  {
+    "input": "Please refund my last payment",
+    "expected_routes": { "triage": "billing-subagent" },
+    "expected_handoffs": {
+      "billing": { "issue_type": "refund_request", "customer_id": "present" }
+    },
+    "expected_output": "For billing questions, contact support@example.com.",
+    "notes": "Full reply golden: We can help with your refund request for account c-001. Our billing team will review the refund request and follow up within one business day."
+  },
+  {
+    "input": "Where is my invoice for March?",
+    "expected_routes": { "triage": "billing-subagent" },
+    "expected_handoffs": {
+      "billing": { "issue_type": "invoice_question", "customer_id": "present" }
+    },
+    "expected_output": "For billing questions, contact support@example.com.",
+    "notes": "Full reply golden: We can help with your invoice question for account c-001. We will locate your March invoice and email a copy shortly."
+  },
+  {
+    "input": "I have a billing question about my subscription",
+    "expected_routes": { "triage": "billing-subagent" },
+    "expected_handoffs": {
+      "billing": { "issue_type": "billing_other", "customer_id": "present" }
+    },
+    "expected_output": "For billing questions, contact support@example.com.",
+    "notes": "Full reply golden: We can help with your billing question for account c-001. Our billing team will review your subscription and follow up within one business day."
+  }
+]

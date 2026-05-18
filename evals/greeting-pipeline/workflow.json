@@ -1,0 +1,19 @@
+{
+  "id": "greeting-pipeline",
+  "description": "Normalize raw name, then format greeting",
+  "steps": [
+    {
+      "id": "normalize",
+      "type": "skill",
+      "skill": "name-normalizer",
+      "input_from": "case.input"
+    },
+    {
+      "id": "greet",
+      "type": "skill",
+      "skill": "greeting-formatter",
+      "input_from": "step.normalize.output"
+    }
+  ],
+  "final_output_from": "step.greet.output"
+}

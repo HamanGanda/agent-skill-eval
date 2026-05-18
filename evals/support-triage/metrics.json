@@ -1,0 +1,25 @@
+{
+  "metrics": [
+    {
+      "name": "run_workflow",
+      "type": "skill_chain",
+      "workflow": "workflow.json"
+    },
+    {
+      "name": "triage_routing",
+      "type": "route_match",
+      "step": "triage"
+    },
+    {
+      "name": "billing_handoff",
+      "type": "handoff_schema",
+      "step": "billing",
+      "required_keys": ["issue_type", "customer_id"],
+      "payload_field": "payload_in"
+    },
+    {
+      "name": "final_contains",
+      "type": "contains"
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "skill": "greeting-formatter",
+  "run_id": "2026-05-18T120000Z",
+  "run_at": "2026-05-18T12:00:00Z",
+  "dataset": "evals/greeting-formatter/dataset.json",
+  "metrics": "evals/greeting-formatter/metrics.json",
+  "target_skill": ".agents/skills/greeting-formatter/SKILL.md",
+  "summary": {
+    "passed": 15,
+    "failed": 0,
+    "total": 15,
+    "pass_rate": 1.0
+  },
+  "cases": [
+    {
+      "input": "alice",
+      "expected_output": "Hello, Alice!",
+      "actual_output": "Hello, Alice!",
+      "metrics": [
+        {
+          "name": "exact_match",
+          "type": "exact",
+          "passed": true,
+          "reason": "actual_output matches expected_output"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "input": "BOB",
+      "expected_output": "Hello, Bob!",
+      "actual_output": "Hello, Bob!",
+      "metrics": [
+        {
+          "name": "exact_match",
+          "type": "exact",
+          "passed": true,
+          "reason": "actual_output matches expected_output"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "input": "mary jane",
+      "expected_output": "Hello, Mary Jane!",
+      "actual_output": "Hello, Mary Jane!",
+      "metrics": [
+        {
+          "name": "exact_match",
+          "type": "exact",
+          "passed": true,
+          "reason": "actual_output matches expected_output"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "input": "Haman",
+      "expected_output": "Hello, Haman!",
+      "actual_output": "Hello, Haman!",
+      "metrics": [
+        {
+          "name": "exact_match",
+          "type": "exact",
+          "passed": true,
+          "reason": "actual_output matches expected_output"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "input": "",
+      "expected_output": "Hello, Friend!",
+      "actual_output": "Hello, Friend!",
+      "metrics": [
+        {
+          "name": "exact_match",
+          "type": "exact",
+          "passed": true,
+          "reason": "actual_output matches expected_output"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "input": "   ",
+      "expected_output": "Hello, Friend!",
+      "actual_output": "Hello, Friend!",
+      "metrics": [
+        {
+          "name": "exact_match",
+          "type": "exact",
+          "passed": true,
+          "reason": "actual_output matches expected_output"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "input": "  jean-luc  ",
+      "expected_output": "Hello, Jean-luc!",
+      "actual_output": "Hello, Jean-luc!",
+      "metrics": [
+        {
+          "name": "exact_match",
+          "type": "exact",
+          "passed": true,
+          "reason": "actual_output matches expected_output"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "input": "o'brien",
+      "expected_output": "Hello, O'brien!",
+      "actual_output": "Hello, O'brien!",
+      "metrics": [
+        {
+          "name": "exact_match",
+          "type": "exact",
+          "passed": true,
+          "reason": "actual_output matches expected_output"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "input": "SAM",
+      "expected_output": "Hello, Sam!",
+      "actual_output": "Hello, Sam!",
+      "metrics": [
+        {
+          "name": "exact_match",
+          "type": "exact",
+          "passed": true,
+          "reason": "actual_output matches expected_output"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "input": "anna   maria",
+      "expected_output": "Hello, Anna Maria!",
+      "actual_output": "Hello, Anna Maria!",
+      "metrics": [
+        {
+          "name": "exact_match",
+          "type": "exact",
+          "passed": true,
+          "reason": "actual_output matches expected_output"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "input": "x",
+      "expected_output": "Hello, X!",
+      "actual_output": "Hello, X!",
+      "metrics": [
+        {
+          "name": "exact_match",
+          "type": "exact",
+          "passed": true,
+          "reason": "actual_output matches expected_output"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "input": "WORLD",
+      "expected_output": "Hello, World!",
+      "actual_output": "Hello, World!",
+      "metrics": [
+        {
+          "name": "exact_match",
+          "type": "exact",
+          "passed": true,
+          "reason": "actual_output matches expected_output"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "input": "  pat  ",
+      "expected_output": "Hello, Pat!",
+      "actual_output": "Hello, Pat!",
+      "metrics": [
+        {
+          "name": "exact_match",
+          "type": "exact",
+          "passed": true,
+          "reason": "actual_output matches expected_output"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "input": "lee ann",
+      "expected_output": "Hello, Lee Ann!",
+      "actual_output": "Hello, Lee Ann!",
+      "metrics": [
+        {
+          "name": "exact_match",
+          "type": "exact",
+          "passed": true,
+          "reason": "actual_output matches expected_output"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "input": "mcdonald",
+      "expected_output": "Hello, Mcdonald!",
+      "actual_output": "Hello, Mcdonald!",
+      "metrics": [
+        {
+          "name": "exact_match",
+          "type": "exact",
+          "passed": true,
+          "reason": "actual_output matches expected_output"
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

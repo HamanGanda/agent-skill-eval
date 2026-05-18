@@ -1,0 +1,23 @@
+{
+  "metrics": [
+    {
+      "name": "run_pipeline",
+      "type": "skill_chain",
+      "workflow": "workflow.json"
+    },
+    {
+      "name": "normalize_exact",
+      "type": "step_exact",
+      "step": "normalize"
+    },
+    {
+      "name": "greet_exact",
+      "type": "step_exact",
+      "step": "greet"
+    },
+    {
+      "name": "final_exact",
+      "type": "exact"
+    }
+  ]
+}

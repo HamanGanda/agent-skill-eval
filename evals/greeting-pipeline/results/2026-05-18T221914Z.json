@@ -1,0 +1,659 @@
+{
+  "bundle": "greeting-pipeline",
+  "workflow_id": "greeting-pipeline",
+  "workflow": "evals/greeting-pipeline/workflow.json",
+  "skill": "greeting-pipeline",
+  "run_id": "2026-05-18T221914Z",
+  "run_at": "2026-05-18T22:19:14Z",
+  "dataset": "evals/greeting-pipeline/dataset.json",
+  "metrics": "evals/greeting-pipeline/metrics.json",
+  "target_skill": "evals/greeting-pipeline/workflow.json",
+  "summary": {
+    "passed": 15,
+    "failed": 1,
+    "total": 16,
+    "pass_rate": 0.9375
+  },
+  "cases": [
+    {
+      "input": "alice",
+      "expected_output": "Hello, Alice!",
+      "actual_output": "Hello, Alice!",
+      "workflow": [
+        {
+          "id": "normalize",
+          "type": "skill",
+          "skill": "name-normalizer",
+          "input": "alice",
+          "actual_output": "alice",
+          "expected_output": "alice",
+          "passed": true
+        },
+        {
+          "id": "greet",
+          "type": "skill",
+          "skill": "greeting-formatter",
+          "input": "alice",
+          "actual_output": "Hello, Alice!",
+          "expected_output": "Hello, Alice!",
+          "passed": true
+        }
+      ],
+      "metrics": [
+        {
+          "name": "normalize_exact",
+          "type": "step_exact",
+          "passed": true,
+          "reason": "step output matches expected_steps.normalize"
+        },
+        {
+          "name": "final_exact",
+          "type": "exact",
+          "passed": true,
+          "reason": "actual_output matches expected_output"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "input": "BOB",
+      "expected_output": "Hello, Bob!",
+      "actual_output": "Hello, Bob!",
+      "workflow": [
+        {
+          "id": "normalize",
+          "type": "skill",
+          "skill": "name-normalizer",
+          "input": "BOB",
+          "actual_output": "BOB",
+          "expected_output": "BOB",
+          "passed": true
+        },
+        {
+          "id": "greet",
+          "type": "skill",
+          "skill": "greeting-formatter",
+          "input": "BOB",
+          "actual_output": "Hello, Bob!",
+          "expected_output": "Hello, Bob!",
+          "passed": true
+        }
+      ],
+      "metrics": [
+        {
+          "name": "normalize_exact",
+          "type": "step_exact",
+          "passed": true,
+          "reason": "step output matches expected_steps.normalize"
+        },
+        {
+          "name": "final_exact",
+          "type": "exact",
+          "passed": true,
+          "reason": "actual_output matches expected_output"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "input": "mary jane",
+      "expected_output": "Hello, Mary Jane!",
+      "actual_output": "Hello, Mary Jane!",
+      "workflow": [
+        {
+          "id": "normalize",
+          "type": "skill",
+          "skill": "name-normalizer",
+          "input": "mary jane",
+          "actual_output": "mary jane",
+          "expected_output": "mary jane",
+          "passed": true
+        },
+        {
+          "id": "greet",
+          "type": "skill",
+          "skill": "greeting-formatter",
+          "input": "mary jane",
+          "actual_output": "Hello, Mary Jane!",
+          "expected_output": "Hello, Mary Jane!",
+          "passed": true
+        }
+      ],
+      "metrics": [
+        {
+          "name": "normalize_exact",
+          "type": "step_exact",
+          "passed": true,
+          "reason": "step output matches expected_steps.normalize"
+        },
+        {
+          "name": "final_exact",
+          "type": "exact",
+          "passed": true,
+          "reason": "actual_output matches expected_output"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "input": "Haman",
+      "expected_output": "Hello, Haman!",
+      "actual_output": "Hello, Haman!",
+      "workflow": [
+        {
+          "id": "normalize",
+          "type": "skill",
+          "skill": "name-normalizer",
+          "input": "Haman",
+          "actual_output": "Haman",
+          "expected_output": "Haman",
+          "passed": true
+        },
+        {
+          "id": "greet",
+          "type": "skill",
+          "skill": "greeting-formatter",
+          "input": "Haman",
+          "actual_output": "Hello, Haman!",
+          "expected_output": "Hello, Haman!",
+          "passed": true
+        }
+      ],
+      "metrics": [
+        {
+          "name": "normalize_exact",
+          "type": "step_exact",
+          "passed": true,
+          "reason": "step output matches expected_steps.normalize"
+        },
+        {
+          "name": "final_exact",
+          "type": "exact",
+          "passed": true,
+          "reason": "actual_output matches expected_output"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "input": "",
+      "expected_output": "Hello, Friend!",
+      "actual_output": "Hello, Friend!",
+      "workflow": [
+        {
+          "id": "normalize",
+          "type": "skill",
+          "skill": "name-normalizer",
+          "input": "",
+          "actual_output": "",
+          "expected_output": "",
+          "passed": true
+        },
+        {
+          "id": "greet",
+          "type": "skill",
+          "skill": "greeting-formatter",
+          "input": "",
+          "actual_output": "Hello, Friend!",
+          "expected_output": "Hello, Friend!",
+          "passed": true
+        }
+      ],
+      "metrics": [
+        {
+          "name": "normalize_exact",
+          "type": "step_exact",
+          "passed": true,
+          "reason": "step output matches expected_steps.normalize"
+        },
+        {
+          "name": "final_exact",
+          "type": "exact",
+          "passed": true,
+          "reason": "actual_output matches expected_output"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "input": "   ",
+      "expected_output": "Hello, Friend!",
+      "actual_output": "Hello, Friend!",
+      "workflow": [
+        {
+          "id": "normalize",
+          "type": "skill",
+          "skill": "name-normalizer",
+          "input": "   ",
+          "actual_output": "",
+          "expected_output": "",
+          "passed": true
+        },
+        {
+          "id": "greet",
+          "type": "skill",
+          "skill": "greeting-formatter",
+          "input": "",
+          "actual_output": "Hello, Friend!",
+          "expected_output": "Hello, Friend!",
+          "passed": true
+        }
+      ],
+      "metrics": [
+        {
+          "name": "normalize_exact",
+          "type": "step_exact",
+          "passed": true,
+          "reason": "step output matches expected_steps.normalize"
+        },
+        {
+          "name": "final_exact",
+          "type": "exact",
+          "passed": true,
+          "reason": "actual_output matches expected_output"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "input": "  jean-luc  ",
+      "expected_output": "Hello, Jean-luc!",
+      "actual_output": "Hello, Jean-luc!",
+      "workflow": [
+        {
+          "id": "normalize",
+          "type": "skill",
+          "skill": "name-normalizer",
+          "input": "  jean-luc  ",
+          "actual_output": "jean-luc",
+          "expected_output": "jean-luc",
+          "passed": true
+        },
+        {
+          "id": "greet",
+          "type": "skill",
+          "skill": "greeting-formatter",
+          "input": "jean-luc",
+          "actual_output": "Hello, Jean-luc!",
+          "expected_output": "Hello, Jean-luc!",
+          "passed": true
+        }
+      ],
+      "metrics": [
+        {
+          "name": "normalize_exact",
+          "type": "step_exact",
+          "passed": true,
+          "reason": "step output matches expected_steps.normalize"
+        },
+        {
+          "name": "final_exact",
+          "type": "exact",
+          "passed": true,
+          "reason": "actual_output matches expected_output"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "input": "o'brien",
+      "expected_output": "Hello, O'brien!",
+      "actual_output": "Hello, O'brien!",
+      "workflow": [
+        {
+          "id": "normalize",
+          "type": "skill",
+          "skill": "name-normalizer",
+          "input": "o'brien",
+          "actual_output": "o'brien",
+          "expected_output": "o'brien",
+          "passed": true
+        },
+        {
+          "id": "greet",
+          "type": "skill",
+          "skill": "greeting-formatter",
+          "input": "o'brien",
+          "actual_output": "Hello, O'brien!",
+          "expected_output": "Hello, O'brien!",
+          "passed": true
+        }
+      ],
+      "metrics": [
+        {
+          "name": "normalize_exact",
+          "type": "step_exact",
+          "passed": true,
+          "reason": "step output matches expected_steps.normalize"
+        },
+        {
+          "name": "final_exact",
+          "type": "exact",
+          "passed": true,
+          "reason": "actual_output matches expected_output"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "input": "SAM",
+      "expected_output": "Hello, Sam!",
+      "actual_output": "Hello, Sam!",
+      "workflow": [
+        {
+          "id": "normalize",
+          "type": "skill",
+          "skill": "name-normalizer",
+          "input": "SAM",
+          "actual_output": "SAM",
+          "expected_output": "SAM",
+          "passed": true
+        },
+        {
+          "id": "greet",
+          "type": "skill",
+          "skill": "greeting-formatter",
+          "input": "SAM",
+          "actual_output": "Hello, Sam!",
+          "expected_output": "Hello, Sam!",
+          "passed": true
+        }
+      ],
+      "metrics": [
+        {
+          "name": "normalize_exact",
+          "type": "step_exact",
+          "passed": true,
+          "reason": "step output matches expected_steps.normalize"
+        },
+        {
+          "name": "final_exact",
+          "type": "exact",
+          "passed": true,
+          "reason": "actual_output matches expected_output"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "input": "anna   maria",
+      "expected_output": "Hello, Anna Maria!",
+      "actual_output": "Hello, Anna Maria!",
+      "workflow": [
+        {
+          "id": "normalize",
+          "type": "skill",
+          "skill": "name-normalizer",
+          "input": "anna   maria",
+          "actual_output": "anna maria",
+          "expected_output": "anna maria",
+          "passed": true
+        },
+        {
+          "id": "greet",
+          "type": "skill",
+          "skill": "greeting-formatter",
+          "input": "anna maria",
+          "actual_output": "Hello, Anna Maria!",
+          "expected_output": "Hello, Anna Maria!",
+          "passed": true
+        }
+      ],
+      "metrics": [
+        {
+          "name": "normalize_exact",
+          "type": "step_exact",
+          "passed": true,
+          "reason": "step output matches expected_steps.normalize"
+        },
+        {
+          "name": "final_exact",
+          "type": "exact",
+          "passed": true,
+          "reason": "actual_output matches expected_output"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "input": "x",
+      "expected_output": "Hello, X!",
+      "actual_output": "Hello, X!",
+      "workflow": [
+        {
+          "id": "normalize",
+          "type": "skill",
+          "skill": "name-normalizer",
+          "input": "x",
+          "actual_output": "x",
+          "expected_output": "x",
+          "passed": true
+        },
+        {
+          "id": "greet",
+          "type": "skill",
+          "skill": "greeting-formatter",
+          "input": "x",
+          "actual_output": "Hello, X!",
+          "expected_output": "Hello, X!",
+          "passed": true
+        }
+      ],
+      "metrics": [
+        {
+          "name": "normalize_exact",
+          "type": "step_exact",
+          "passed": true,
+          "reason": "step output matches expected_steps.normalize"
+        },
+        {
+          "name": "final_exact",
+          "type": "exact",
+          "passed": true,
+          "reason": "actual_output matches expected_output"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "input": "WORLD",
+      "expected_output": "Hello, World!",
+      "actual_output": "Hello, World!",
+      "workflow": [
+        {
+          "id": "normalize",
+          "type": "skill",
+          "skill": "name-normalizer",
+          "input": "WORLD",
+          "actual_output": "WORLD",
+          "expected_output": "WORLD",
+          "passed": true
+        },
+        {
+          "id": "greet",
+          "type": "skill",
+          "skill": "greeting-formatter",
+          "input": "WORLD",
+          "actual_output": "Hello, World!",
+          "expected_output": "Hello, World!",
+          "passed": true
+        }
+      ],
+      "metrics": [
+        {
+          "name": "normalize_exact",
+          "type": "step_exact",
+          "passed": true,
+          "reason": "step output matches expected_steps.normalize"
+        },
+        {
+          "name": "final_exact",
+          "type": "exact",
+          "passed": true,
+          "reason": "actual_output matches expected_output"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "input": "  pat  ",
+      "expected_output": "Hello, Pat!",
+      "actual_output": "Hello, Pat!",
+      "workflow": [
+        {
+          "id": "normalize",
+          "type": "skill",
+          "skill": "name-normalizer",
+          "input": "  pat  ",
+          "actual_output": "pat",
+          "expected_output": "pat",
+          "passed": true
+        },
+        {
+          "id": "greet",
+          "type": "skill",
+          "skill": "greeting-formatter",
+          "input": "pat",
+          "actual_output": "Hello, Pat!",
+          "expected_output": "Hello, Pat!",
+          "passed": true
+        }
+      ],
+      "metrics": [
+        {
+          "name": "normalize_exact",
+          "type": "step_exact",
+          "passed": true,
+          "reason": "step output matches expected_steps.normalize"
+        },
+        {
+          "name": "final_exact",
+          "type": "exact",
+          "passed": true,
+          "reason": "actual_output matches expected_output"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "input": "lee ann",
+      "expected_output": "Hello, Lee Ann!",
+      "actual_output": "Hello, Lee Ann!",
+      "workflow": [
+        {
+          "id": "normalize",
+          "type": "skill",
+          "skill": "name-normalizer",
+          "input": "lee ann",
+          "actual_output": "lee ann",
+          "expected_output": "lee ann",
+          "passed": true
+        },
+        {
+          "id": "greet",
+          "type": "skill",
+          "skill": "greeting-formatter",
+          "input": "lee ann",
+          "actual_output": "Hello, Lee Ann!",
+          "expected_output": "Hello, Lee Ann!",
+          "passed": true
+        }
+      ],
+      "metrics": [
+        {
+          "name": "normalize_exact",
+          "type": "step_exact",
+          "passed": true,
+          "reason": "step output matches expected_steps.normalize"
+        },
+        {
+          "name": "final_exact",
+          "type": "exact",
+          "passed": true,
+          "reason": "actual_output matches expected_output"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "input": "  bob!!!  ",
+      "expected_output": "Hello, Bob!",
+      "actual_output": "Hello, Bob!",
+      "workflow": [
+        {
+          "id": "normalize",
+          "type": "skill",
+          "skill": "name-normalizer",
+          "input": "  bob!!!  ",
+          "actual_output": "bob",
+          "expected_output": "fail on purpose",
+          "passed": false
+        },
+        {
+          "id": "greet",
+          "type": "skill",
+          "skill": "greeting-formatter",
+          "input": "bob",
+          "actual_output": "Hello, Bob!",
+          "expected_output": "Fail on purpose",
+          "passed": false
+        }
+      ],
+      "metrics": [
+        {
+          "name": "normalize_exact",
+          "type": "step_exact",
+          "passed": false,
+          "reason": "expected 'fail on purpose', got 'bob'"
+        },
+        {
+          "name": "final_exact",
+          "type": "exact",
+          "passed": true,
+          "reason": "actual_output matches expected_output"
+        }
+      ],
+      "passed": false
+    },
+    {
+      "input": "mcdonald",
+      "expected_output": "Hello, Mcdonald!",
+      "actual_output": "Hello, Mcdonald!",
+      "workflow": [
+        {
+          "id": "normalize",
+          "type": "skill",
+          "skill": "name-normalizer",
+          "input": "mcdonald",
+          "actual_output": "mcdonald",
+          "expected_output": "mcdonald",
+          "passed": true
+        },
+        {
+          "id": "greet",
+          "type": "skill",
+          "skill": "greeting-formatter",
+          "input": "mcdonald",
+          "actual_output": "Hello, Mcdonald!",
+          "expected_output": "Hello, Mcdonald!",
+          "passed": true
+        }
+      ],
+      "metrics": [
+        {
+          "name": "normalize_exact",
+          "type": "step_exact",
+          "passed": true,
+          "reason": "step output matches expected_steps.normalize"
+        },
+        {
+          "name": "final_exact",
+          "type": "exact",
+          "passed": true,
+          "reason": "actual_output matches expected_output"
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

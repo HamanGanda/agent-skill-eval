@@ -1,0 +1,27 @@
+{
+  "id": "support-triage-general",
+  "agent_invoke": "task",
+  "description": "Route general inquiry, then run general sub-agent on handoff payload",
+  "steps": [
+    {
+      "id": "triage",
+      "type": "agent",
+      "agent": "support-orchestrator",
+      "input_from": "case.input",
+      "route": {
+        "expected": "general-subagent",
+        "allowed": ["billing-subagent", "general-subagent"]
+      }
+    },
+    {
+      "id": "general",
+      "type": "agent",
+      "agent": "general-subagent",
+      "input_from": "step.triage.payload",
+      "handoff": {
+        "required_keys": ["issue_type", "customer_id"]
+      }
+    }
+  ],
+  "final_output_from": "step.general.output"
+}
