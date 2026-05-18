@@ -24,6 +24,7 @@ eval platform required.
 | Agent workflows (Phase 3) | [references/agent-workflow.md](references/agent-workflow.md) |
 | LLM rubric judge (Phase 4) | [references/llm-rubric-judge.md](references/llm-rubric-judge.md) |
 | Conditional branches (Phase 4) | [references/conditional-branches.md](references/conditional-branches.md) |
+| Parallel steps (Phase 5, spec) | [references/parallel-steps.md](references/parallel-steps.md) |
 | Skill & agent chains | [references/workflow-chain.md](references/workflow-chain.md) |
 
 ## Bundle types
