@@ -1,4 +1,4 @@
-# evals-learnings
+# agent-skill-eval
 
 A small repo for **evaluating Cursor agent skills** without a separate Python app or
 external eval platform. Skills define behavior; eval bundles define test cases and
